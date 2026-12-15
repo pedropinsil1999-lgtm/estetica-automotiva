@@ -1,0 +1,39 @@
+{
+  "name": "chapa47",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "overrides": {
+    "@babel/helpers": "7.29.19",
+    "classy-solid": "0.4.3",
+    "@lume/element": "0.16.0"
+  },
+  "dependencies": {
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/core": "^3.17.2",
+    "@motion-canvas/player": "^3.17.2",
+    "animejs": "^5.0.1",
+    "gifenc": "^1.0.3",
+    "konva": "^10.14.0",
+    "lottie-web": "^5.13.0",
+    "lume": "^0.3.0-alpha.46",
+    "motion": "^15.0.3",
+    "ola": "^1.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shifty": "^3.0.6",
+    "tweenjs": "^1.0.2",
+    "two.js": "^0.8.26"
+  },
+  "devDependencies": {
+    "@motion-canvas/ui": "^3.17.2",
+    "@motion-canvas/vite-plugin": "^3.17.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^5.4.21"
+  }
+}

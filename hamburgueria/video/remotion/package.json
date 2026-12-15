@@ -1,0 +1,19 @@
+{
+  "name": "chapa47-comercial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx Comercial out/comercial.mp4"
+  },
+  "overrides": {
+    "@babel/helpers": "7.29.19"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  }
+}

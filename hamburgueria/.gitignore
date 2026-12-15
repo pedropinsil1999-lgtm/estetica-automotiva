@@ -1,0 +1,7 @@
+node_modules/
+dist/
+video/remotion/node_modules/
+video/remotion/out/
+video/manim/media/
+video/manim/__pycache__/
+video/motion-canvas/dist/

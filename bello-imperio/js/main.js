@@ -164,7 +164,7 @@
      HERO: ripado que abre como uma persiana de marcenaria
      ========================================================== */
   const louver = $('.louver');
-  const nSlats = vw < 600 ? 9 : 12;
+  const nSlats = vw < 600 ? 7 : 9;
   const woods = [['#7a5536', '#5c3c24', '#6e4a2f'], ['#835c3a', '#62412a', '#734d31'], ['#71502f', '#563820', '#694629']];
   louver.innerHTML = Array.from({ length: nSlats }, (_, i) => {
     const w = woods[i % 3];
@@ -174,7 +174,6 @@
   const slatA = slatEls.map(() => 0);
   let louverOpenAt = Infinity;
   let mx = .5, my = .5, smx = .5, smy = .5;
-  const arch = $('[data-tilt]');
   const hero = $('.hero');
   const heroCopy = $('.hero__copy');
   const heroVis = $('.hero__visual');
@@ -472,15 +471,14 @@
       const mid = (nSlats - 1) / 2;
       slatEls.forEach((s, i) => {
         const open = now > louverOpenAt + i * 70;
-        const target = open ? 78 * (1 - hp * 1.25) + (smx - .5) * 18 + (i - mid) * .9 : 0;
+        const target = open ? 82 * (1 - hp * 1.25) + (smx - .5) * 8 + (i - mid) * .6 : 0;
         slatA[i] = lerp(slatA[i], clamp(target, -4, 86), REDUCED ? 1 : .07);
         s.style.setProperty('--a', slatA[i].toFixed(2) + 'deg');
       });
-      if (FINE && !REDUCED) arch.style.transform = `rotateY(${(smx - .5) * 7}deg) rotateX(${-(smy - .5) * 5}deg)`;
       if (!REDUCED) {
         heroCopy.style.transform = `translateY(${-hp * 90}px)`;
         heroCopy.style.opacity = 1 - hp * .9;
-        heroVis.style.transform = `translateY(${hp * 70}px) scale(${1 - hp * .06})`;
+        heroVis.style.transform = `translateY(${hp * 60}px)`;
       }
     }
 

@@ -223,6 +223,27 @@ html:not(.js) .loader { display: none; }
 .is-intro .hero__lead, .is-intro .hero__actions { opacity: 1; transform: none; }
 .is-intro .hero__lead { transition-delay: .55s } .is-intro .hero__actions { transition-delay: .7s }
 
+/* fundo: luz de fim de tarde entrando por uma persiana */
+.hero__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; --lx: 60%; --ly: 46%; }
+.hero__bg::before, .hero__bg::after { content: ''; position: absolute; }
+.hero__bg::before {
+  inset: -40%;
+  background: repeating-linear-gradient(90deg, rgba(255,210,150,.22) 0 64px, transparent 64px 112px);
+  transform: rotate(-28deg) translateX(18%); filter: blur(14px);
+  -webkit-mask-image: radial-gradient(34% 40% at var(--lx) var(--ly), #000 20%, transparent 80%);
+  mask-image: radial-gradient(34% 40% at var(--lx) var(--ly), #000 20%, transparent 80%);
+  opacity: 0; transition: opacity 2.4s ease .6s;
+  animation: sunlight 18s ease-in-out infinite alternate;
+}
+.hero__bg::after { inset: 0; background: radial-gradient(45% 55% at 70% 40%, rgba(255,190,120,.10), transparent 70%); }
+.is-intro .hero__bg::before { opacity: 1; }
+@keyframes sunlight { to { transform: rotate(-28deg) translateX(22%); } }
+@media (max-width: 980px) {
+  .hero__bg { --lx: 50%; --ly: 62%; }
+  .hero__bg::before { background: repeating-linear-gradient(90deg, rgba(255,210,150,.2) 0 40px, transparent 40px 72px); }
+  .hero__bg::after { background: radial-gradient(70% 40% at 55% 70%, rgba(255,190,120,.10), transparent 70%); }
+}
+
 /* o arco com o ripado que abre */
 .hero__visual { position: relative; margin: 0; z-index: 1; justify-self: end; width: min(100%, 440px, 54vh); }
 .arch { position: relative; aspect-ratio: 3 / 4.2; }

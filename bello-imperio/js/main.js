@@ -390,6 +390,7 @@
     tour.style.setProperty('--is', `${(1 - k) * side}vw`);
     tour.style.setProperty('--rr', `${Math.pow(1 - k, 1.6) * 900}px`);
     tour.style.setProperty('--zs', (1.18 - .18 * k).toFixed(4));
+    tour.style.setProperty('--dim', (1 - clamp((p - .11) / .07)).toFixed(3));
     tour.style.setProperty('--hud', clamp((p - .17) / .04) * clamp((.99 - p) / .03));
     const ch = p < .17 ? 0 : p < .45 ? 1 : p < .705 ? 2 : 3;
     chapterEl.textContent = String(ch).padStart(2, '0');

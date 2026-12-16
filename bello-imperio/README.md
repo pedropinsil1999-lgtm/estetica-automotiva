@@ -11,7 +11,7 @@ js/config.js          TUDO que é dado da loja: WhatsApp, endereço, projetos, a
 js/main.js            movimento: preloader, ripado do hero, filtros, lightbox, scroll horizontal
 js/scroll-video.js    motor do vídeo no scroll (skill scroll-video, de matheusmongarde)
 js/lenis.min.js       scroll suave (Lenis 1.3, MIT)
-fonts/                Bodoni Moda + Hanken Grotesk (woff2 variáveis, OFL)
+fonts/                Marcellus + Hanken Grotesk (woff2 variáveis, OFL)
 media/                vídeo do tour (computador 16 MB, celular 4,6 MB), capas e quadros estáticos
 ```
 

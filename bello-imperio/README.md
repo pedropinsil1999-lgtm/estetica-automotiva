@@ -8,7 +8,7 @@ index.html            estrutura e textos
 css/style.css         visual: paleta espresso/marfim/latão, tipografia, animações
 css/scroll-video.css  estrutura do efeito de vídeo no scroll
 js/config.js          TUDO que é dado da loja: WhatsApp, endereço, projetos, ambientes, acabamentos
-js/main.js            movimento: preloader, ripado do hero, filtros, lightbox, scroll horizontal
+js/main.js            movimento: preloader, ripado do hero, filtros, lightbox, revelações no scroll
 js/scroll-video.js    motor do vídeo no scroll (skill scroll-video, de matheusmongarde)
 js/lenis.min.js       scroll suave (Lenis 1.3, MIT)
 fonts/                Marcellus + Hanken Grotesk (woff2 variáveis, OFL)

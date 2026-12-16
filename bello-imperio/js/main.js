@@ -103,22 +103,13 @@
   const projetos = C.projetos || [];
   const catName = { cozinha: 'Cozinha', closet: 'Closet', dormitorio: 'Dormitório', sala: 'Sala', office: 'Office' };
   grid.innerHTML = projetos.map((p, i) => `
-    <article class="card ${p.tamanho || ''}" data-cat="${p.cat}" data-i="${i}" tabindex="0" role="button" aria-label="Abrir projeto ${p.titulo}">
-      <div class="card__media"><div class="ph" data-art="${p.art}" data-label="Foto · ${catName[p.cat] || ''}">${p.fotos && p.fotos[0] ? `<img src="${p.fotos[0]}" alt="${p.titulo}" loading="lazy">` : ''}</div></div>
-      <span class="card__idx">${String(i + 1).padStart(2, '0')}</span>
-      <div class="card__info"><div><h3>${p.titulo}</h3><p>${p.tipo} · ${p.area}</p></div><span class="card__go" aria-hidden="true">→</span></div>
+    <article class="card" data-cat="${p.cat}" data-i="${i}" tabindex="0" role="button" aria-label="Abrir projeto ${p.titulo}">
+      <div class="card__media"><div class="ph ph--light" data-art="${p.art}">${p.fotos && p.fotos[0] ? `<img src="${p.fotos[0]}" alt="${p.titulo}" loading="lazy">` : ''}</div></div>
+      <div class="card__info"><h3>${p.titulo}</h3><p>${p.area}</p></div>
     </article>`).join('');
-  const nTodos = $('[data-n]'); if (nTodos) nTodos.textContent = projetos.length;
 
-  /* ---------------- ambientes ---------------- */
-  const track = $('[data-track]');
-  const amb = C.ambientes || [];
-  track.innerHTML = amb.map((a, i) => `
-    <article class="room">
-      <div class="ph" data-art="${a.art}"></div>
-      <div class="room__body"><span class="room__n">${String(i + 1).padStart(2, '0')} / ${String(amb.length).padStart(2, '0')}</span><h3>${a.nome}</h3><p>${a.txt}</p></div>
-    </article>`).join('') + `
-    <article class="room room--end"><h3>O seu ambiente não está na lista?</h3><p>Se cabe numa planta, cabe num projeto. Conte para a gente.</p><a class="btn btn--dark" href="${waURL()}" target="_blank" rel="noopener"><span>Conversar</span><i class="arrow"></i></a></article>`;
+  /* ---------------- ambientes: lista ---------------- */
+  $('[data-rooms]').innerHTML = (C.ambientes || []).map((a) => `<li class="reveal"><h3>${a.nome}</h3><p>${a.txt}</p></li>`).join('');
 
   $$('.ph[data-art]').forEach(drawArt);
 
@@ -272,14 +263,7 @@
      PROJETOS: filtro com FLIP + vidro deslizante
      ========================================================== */
   const chips = $$('.chip');
-  const glider = $('.chip-glider');
   const cards = $$('.card');
-  const moveGlider = () => {
-    const on = $('.chip.is-on'); if (!on || !glider) return;
-    glider.style.width = on.offsetWidth + 'px';
-    glider.style.transform = `translateX(${on.offsetLeft - 6}px)`;
-    glider.style.left = '6px';
-  };
   let filtering = false;
   const applyFilter = (f) => {
     if (filtering) return; filtering = true;
@@ -307,10 +291,8 @@
   chips.forEach((ch) => ch.addEventListener('click', () => {
     if (ch.classList.contains('is-on')) return;
     chips.forEach((c) => { c.classList.toggle('is-on', c === ch); c.setAttribute('aria-selected', c === ch); });
-    moveGlider(); applyFilter(ch.dataset.filter);
+    applyFilter(ch.dataset.filter);
   }));
-  moveGlider();
-  document.fonts && document.fonts.ready.then(moveGlider);
 
   /* ---------------- lightbox ---------------- */
   const lb = $('.lb');
@@ -328,7 +310,7 @@
     const arts = [p.art, 'detail', p.art, 'detail', p.art];
     $('[data-lb-gallery]', lb).innerHTML = Array.from({ length: n }, (_, k) =>
       fotos ? `<div class="ph"><img src="${fotos[k]}" alt="${p.titulo}, foto ${k + 1}"></div>`
-            : `<div class="ph" data-art="${arts[k % 5]}" data-label="Foto ${k + 1}"></div>`).join('');
+            : `<div class="ph ph--light" data-art="${arts[k % 5]}"></div>`).join('');
     $$('[data-lb-gallery] .ph[data-art]', lb).forEach(drawArt);
     $('[data-lb-wa]', lb).href = waURL(`Olá! Vi o projeto "${p.titulo}" no site da Bello Império e quero algo parecido.`);
     if (!lb.open) { lb.showModal(); lenisStop(); }
@@ -396,55 +378,20 @@
     chapterEl.textContent = String(ch).padStart(2, '0');
   });
 
-  /* ==========================================================
-     CURSOR + BOTÕES MAGNÉTICOS
-     ========================================================== */
-  const cursor = $('.cursor');
-  let cx = -100, cy = -100, tx = -100, ty = -100;
-  if (FINE && !REDUCED) {
-    addEventListener('pointermove', (e) => {
-      tx = e.clientX; ty = e.clientY; cursor.classList.add('is-on');
-      mx = e.clientX / vw; my = e.clientY / vh;
-      const t = e.target;
-      const view = t.closest && t.closest('.card');
-      const link = !view && t.closest && t.closest('a, button, [role="button"], .sw');
-      cursor.classList.toggle('is-view', !!view);
-      cursor.classList.toggle('is-link', !!link);
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
-    $$('.magnetic').forEach((b) => {
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        b.style.transform = `translate(${dx * .22}px, ${dy * .32}px)`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
-  }
+  /* posição do mouse: o ripado do hero acompanha de leve */
+  if (FINE && !REDUCED) addEventListener('pointermove', (e) => { mx = e.clientX / vw; my = e.clientY / vh; }, { passive: true });
 
   /* ==========================================================
      MEDIDAS + LAÇO PRINCIPAL
      ========================================================== */
   const nav = $('[data-nav]');
-  const rooms = $('.rooms');
-  const roomsBar = $('.rooms__bar');
-  const processList = $('.process__list');
   const waFloat = $('.wa-float');
   const contato = $('#contato');
-  const parallax = $$('[data-parallax]');
-  let roomsTop = 0, roomsDist = 0, roomsOn = false, heroH = 1, lastY = 0;
+  let heroH = 1, lastY = 0;
 
-  const offsetTop = (el) => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
   const measure = () => {
     vw = innerWidth; vh = innerHeight;
     heroH = hero.offsetHeight;
-    roomsOn = vw > 900 && !REDUCED;
-    if (roomsOn) {
-      roomsDist = Math.max(0, track.scrollWidth - vw);
-      rooms.style.setProperty('--rooms-h', `${roomsDist + vh * 1.15}px`);
-    } else { rooms.style.removeProperty('--rooms-h'); track.style.transform = ''; }
-    roomsTop = offsetTop(rooms);
-    moveGlider();
   };
   measure();
   addEventListener('resize', measure);
@@ -483,14 +430,6 @@
       }
     }
 
-    // parallax
-    if (!REDUCED) parallax.forEach((el) => {
-      const r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      const c = r.top + r.height / 2 - vh / 2;
-      el.style.transform = `translate3d(0, ${c * parseFloat(el.dataset.parallax)}px, 0)`;
-    });
-
     // manifesto palavra por palavra
     if (mWords.length) {
       const r = manifesto.getBoundingClientRect();
@@ -501,23 +440,9 @@
       }
     }
 
-    // ambientes: horizontal
-    if (roomsOn) {
-      const k = clamp((sy - roomsTop) / Math.max(1, rooms.offsetHeight - vh));
-      track.style.transform = `translate3d(${-k * roomsDist}px,0,0)`;
-      roomsBar.style.setProperty('--rp', k.toFixed(4));
-    }
-
-    // linha do processo
-    const pr = processList.getBoundingClientRect();
-    if (pr.top < vh && pr.bottom > 0) processList.style.setProperty('--lp', clamp((vh * .6 - pr.top) / pr.height).toFixed(4));
-
     // WhatsApp flutuante: aparece depois do hero, some no contato
     const cr = contato.getBoundingClientRect();
     waFloat.classList.toggle('is-on', sy > heroH * .7 && cr.top > vh * .6);
-
-    // cursor
-    if (FINE) { cx = lerp(cx, tx, .2); cy = lerp(cy, ty, .2); cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; }
 
     requestAnimationFrame(frame);
   };

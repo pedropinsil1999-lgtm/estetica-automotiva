@@ -1,0 +1,26 @@
+{
+  "name": "video-anuncio-ph",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Anúncio vertical 9:16 de 15 s para o serviço de direção visual e motion de Pedro Henrique.",
+  "scripts": {
+    "studio": "remotion studio",
+    "trilha": "python3 tools/trilha.py public/audio/trilha.wav",
+    "render": "remotion render Anuncio out/anuncio-ph-9x16.mp4 --codec h264 --crf 18 --audio-bitrate 320k",
+    "still": "remotion still Anuncio out/frame.png --frame 400"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/dosis": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/zod-types": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.0.2",
+    "zod": "^3.22.3"
+  }
+}

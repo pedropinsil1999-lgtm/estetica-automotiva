@@ -25,4 +25,4 @@ for k in sorted(DISP):
     dur=len(y)/SR; known=[(-1,a/SR)]+[(i,x) for i,x in enumerate(T) if x is not None]+[(len(tk),b/SR)]; T=np.interp(range(len(tk)),[x[0] for x in known],[x[1] for x in known]); T=np.maximum(np.maximum.accumulate(T),a/SR)
     TEMPO=float(os.environ.get('TEMPO','1.07')); off=t-a/SR/TEMPO; print(k,f,'nota %.2f'%nota(k,f),'%.1fs'%((b-a)/SR),''.join(w[0] for w in W) if nota(k,f)<.97 else '')
     seg[k]=dict(a=t,b=t+(b-a)/SR/TEMPO,w=[[w,float(off+x/TEMPO)] for w,x in zip(tk,T)],f=f,cut=[int(a),int(b)]); t=seg[k]['b']+GAP[k]*.80
-json.dump(dict(seg=seg,dur=t+3.0),open(f'{B}/filme/tempos.json','w'),ensure_ascii=False); print('DUR',round(t+3.0,1))
+json.dump(dict(seg=seg,dur=t+4.3),open(f'{B}/filme/tempos.json','w'),ensure_ascii=False); print('DUR',round(t+4.3,1))

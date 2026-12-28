@@ -44,10 +44,10 @@ a(papel(1.),S('07')-.45,'fx',-.2,.9)
 sys.argv=['x']; src=open('cenas.py').read()          # teclas: os mesmos instantes da imagem
 import cenas
 last=None
-for t,ch,col,l in cenas.ALLK:
+for t,ch,col,l,em in cenas.ALLK:
     if last is not None and l!=last: a(sino(1),t-.16,'fx',.5,.55); a(risco(.16)*.8,t-.13,'fx',-.3,.5)
-    if ch!=' ': a(tecla(1.6 if l==2 else 1),t-.012,'fx',-.35+col*.04,1.05 if l==2 else .60)
-    if l==2: a(carimbo(.3),t-.01,'fx',0,.7)
+    if ch!=' ': a(tecla(1.6 if em else 1),t-.012,'fx',max(-.5,min(.5,-.5+col*.015)),1.05 if em else .60)
+    if em: a(carimbo(.3),t-.01,'fx',0,.7)
     last=l
 a(corda([49,73.4],E('08')-S('07')+.6,cut=520,atk=3),S('07'),'corda',0,.6); a(papel(1.1),E('08')+.05,'fx',.2,1.)
 tm=Wd('10','maior'); tp=Wd('10','pago'); bate(S('10')-.1,S('11')-.5,92,.45,.9,True); a(corda([73.4,110,146.8,174.6],S('11')-S('09')+.3,cut=1300,atk=3.2,rel=.8),S('09'),'corda',0,1.05); a(torcida(S('11')-tp+1.2,1,1.2)*np.minimum(1,tt(S('11')-tp+1.2)/1.6),tp-.4,'gente',0,1.35)

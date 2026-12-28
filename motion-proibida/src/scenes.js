@@ -53,7 +53,7 @@ function bigYear(c,t,a,from,to,color,shrinkAt,label,label2){
   if(label2)small(c,t,label2,lerp(120,410,e),lerp(980,176,e),{size:lerp(44,32,e),in:a+.85,color});
 }
 function s2(c,t){
-  const L=E.outCubic(seg(t,27.6,29)),rot=E.ioQuint(seg(t,35.5,36.55));
+  const L=E.outCubic(seg(t,27.6,29)),rot=E.ioQuint(seg(t,35.5,36.5));
   // pautas do papel que giram e viram grades
   const n=14,cell=1920/14;c.save();c.translate(960,540);c.rotate(rot*Math.PI/2);
   for(let i=0;i<n;i++){const y0=lerp(-300+i*85,-960+(i+.5)*cell,rot),len=lerp(1680,1500,rot)*E.outExpo(seg(t,27.6+i*.035,28.9+i*.035));
@@ -127,15 +127,17 @@ function s6(c,t){
   if(t<55.4){c.save();c.globalAlpha=1-E.inCubic(seg(t,54.75,55.1));bigYear(c,t,52.9,1915,1937,C.pulpI,60,'Enquanto isso, nos Estados Unidos');c.restore()}
   // CANNABIS -> MARIHUANA
   if(t>55&&t<59){
-    small(c,t,'Nas farmácias, o nome era',120,330,{size:62,k:700,in:55.15,out:56.6,color:C.pulpI});
+    small(c,t,'Nas farmácias, o nome era',120,330,{size:62,k:700,in:55.15,out:56.35,stagO:.002,durO:.3,color:C.pulpI});
     small(c,t,'Na campanha do medo, virou',120,330,{size:62,k:700,in:56.95,out:58.05,stagO:.002,durO:.3,color:C.pulpI});
-    const A='CANNABIS ',B='MARIHUANA',f=i=>seg(t,56.55+i*.055,57.05+i*.055),any=f(8);
+    const A='CANNABIS ',B='MARIHUANA',f=i=>seg(t,56.55+i*.055,57.05+i*.055);
     const e=E.outExpo(seg(t,55.2,56)),ex=E.inCubic(seg(t,58.35,58.7));
     c.save();c.beginPath();c.rect(0,360,1920,420);c.clip();
-    // largura efetiva: a nona letra nasce do zero
-    const s=[...B].map((b,i)=>f(i)<.5?A[i]:b).join('').replace(/ $/,'');
-    justified(c,s,120,730+(1-e)*420-ex*420,1680,440,{color:any>.5?C.red:C.pulpI,wf:i=>lerp(70,92,.5+.5*Math.sin(t*2.4-i*.8)),
-      fx:i=>{const k=f(i);return{sy:Math.max(.02,Math.abs(Math.cos(k*Math.PI))),dy:-150*(1-Math.abs(Math.cos(k*Math.PI)))}}});
+    // as duas palavras têm larguras diferentes: interpola posição e largura de cada letra
+    const wv=i=>lerp(70,92,.5+.5*Math.sin(t*2.4-i*.8)),g=E.io(seg(t,56.55,57.5)),yy=730+(1-e)*420-ex*420;
+    const la=justified(c,'CANNABIS',120,0,1680,440,{wf:wv,dry:1}),lb=justified(c,B,120,0,1680,440,{wf:wv,dry:1});la.push({x:1800,a:0});
+    for(let i=0;i<9;i++){const k=f(i),ch=k<.5?A[i]:B[i];if(ch===' ')continue;const x=lerp(la[i].x,lb[i].x,g),a=lerp(la[i].a,lb[i].a,g),q=Math.abs(Math.cos(k*Math.PI));if(a<2)continue;
+      const kx=setFont(c,{size:440,w:wv(i),k:900}),m=c.measureText(ch).width*kx;
+      c.save();c.fillStyle=k<.5?C.pulpI:C.red;c.translate(x+a/2,yy-150*(1-q));c.scale(kx*a/m,Math.max(.02,q));c.textAlign='center';c.fillText(ch,0,0);c.restore()}
     c.restore();
   }
   c.restore();
@@ -271,7 +273,7 @@ export const TR=[
   {a:39.8,b:40.9,k:6,ez:E.lin},
   {a:46.9,b:50.35,k:2,circ:lens,edge:t=>1-seg(t,49.6,50.2)},
   {a:52.2,b:53.3,k:4,ez:E.ioSine},
-  {a:66.95,b:67.8,k:2,circ:t=>[STAMP[0],STAMP[1],t<66.95?0:kf(t,[[66.95,STAMP[2]*1.02],[67.8,1250,E.ioQuint]])],edge:()=>0},
+  {a:66.95,b:67.8,k:2,circ:t=>[STAMP[0],STAMP[1],t<66.95?0:kf(t,[[66.95,STAMP[2]],[67.8,1250,E.ioQuint]])],edge:()=>0},
   {a:76.5,b:77.72,k:2,circ:t=>{const z=Math.exp(E.inExpo(seg(t,76.3,77.7))*Math.log(60));const m=E.io(seg(t,76.3,77.5));return [lerp(QZ.x,960,m),lerp(QZ.y,540,m),kf(t,[[76.5,0],[77.05,34,E.outCubic],[77.6,34]])*z]},edge:()=>0},
   {a:94.6,b:96.1,k:1,ez:E.ioSine,dir:[.2,1]},
   {a:107.0,b:108.25,k:7,ez:E.lin},

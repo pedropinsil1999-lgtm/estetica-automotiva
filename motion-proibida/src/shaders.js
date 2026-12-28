@@ -38,7 +38,7 @@ void main(){
  if(uTr==0){o=vec4(world(tA,pA,fxA,gA,ordA,uv,n),1.);return;}
  float m=0.,rim=0.,sh=0.;vec2 ua=uv,ub=uv;
  if(uTr==1){ // tinta
-  float g=dot(uv-.5,uDir)+.5;float f=uP*1.95-g*.95-n.g*1.0+(vn(px*.055)-.5)*.035+(vn(px*.2)-.5)*.012;
+  float g=dot(uv-.5,uDir)+.5;float f=uP*2.12-.17-g*.95-n.g*1.0+(vn(px*.055)-.5)*.035+(vn(px*.2)-.5)*.012;
   m=smoothstep(0.,.012,f);rim=smoothstep(.10,.0,f)*m;sh=smoothstep(-.16,0.,f)*(1.-m);ub+=n.ba*.05*rim;ua+=n.ba*.10*sh;
  }else if(uTr==2){ // lente / círculo
   float r=distance(px,uC.xy);m=smoothstep(uC.z+1.2,uC.z-1.2,r);
@@ -56,7 +56,7 @@ void main(){
  }else if(uTr==5){ // grades
   float id=floor(px.x/137.142857);float f=abs(fract(px.x/137.142857)-.5)*2.;
   float w=mix(uC.x,1.02,clamp(uP*1.5-abs(id-6.5)/6.5*.5,0.,1.));m=smoothstep(w+.012,w-.012,f);
-  sh=(1.-m)*smoothstep(w+.35,w,f)*.35;
+  sh=(1.-m)*smoothstep(w+.35,w,f)*.35*smoothstep(0.,.3,uP);
  }else if(uTr==6){ // lâminas verticais
   float id=floor(px.x/137.142857);float q=clamp(uP*1.7-h21(vec2(id,3.7))*.7,0.,1.);q=q<.5?16.*q*q*q*q*q:1.-pow(-2.*q+2.,5.)/2.;
   float y=mod(id,2.)<.5?uv.y:1.-uv.y;m=step(y,q);sh=(1.-m)*smoothstep(q+.12,q,y)*.3;
@@ -104,7 +104,7 @@ void main(){
  float k=sin(3.14159*m)*step(.0001,uMix);
  p+=flow(p*.42,uT*.5+aRnd.x*.5)*k*uCurl;
  vec4 mv=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
- float d=-mv.z;float sz=uSize*s*(uFrom==5&&uMix<=0.?1.:(.6+.8*aRnd.y))*17.13/max(d,.2)*uPx;
+ float d=-mv.z;float sz=uSize*s*(uFrom==5?mix(1.,.6+.8*aRnd.y,m):(.6+.8*aRnd.y))*17.13/max(d,.2)*uPx;
  float coc=abs(d-uFocus)*uDof*uPx;float tot=sz+coc;
  vA=uAlpha*v*pow(sz/tot,1.35)*smoothstep(.4,1.6,d);vSoft=coc/tot;
  gl_PointSize=min(tot,900.);if(vA<.004){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;}

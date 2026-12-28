@@ -62,7 +62,7 @@ export async function init(canvas,{fonts,scale=1}){
       o.MF=M(lerp(0,5.55,j),0,lerp(0,0,j),lerp(.35,1.02,g),.30,-1.2+(t-67)*.32+(1-g)*-3,0.1);o.MT=M(0,0,0,1.1);o.size=3.0;o.alpha=kf(t,[[67.15,0],[67.5,1],[73.5,1],[74.6,.5],[75.4,0]]);o.dof=.3;o.focus=14}
     else if(t<83.05)o.alpha=0;
     else if(t<94.6){const g=gridM(t);o.from=o.to=5;o.MF=g.m;const pop=E.outBack(seg(t,83.1,83.75));o.size=4.7*g.S*pop;o.alpha=1;o.hi=E.io(seg(t,91.4,92.2));}
-    else if(t<107.3){const [rx,ry,sp]=globeRot(t);o.from=5;o.to=4;o.mix=seg(t,94.6,96.4);o.stag=.9;o.curl=2.6;o.MF=gridM(94.6).m;const s=E.io(seg(t,102.0,103.0));o.MT=M(5.35,lerp(0,-.4,s),0,1.0,rx,ry,0);o.size=3.1;o.hi=1-seg(t,94.6,95.4);o.alpha=1;o.dof=.25;o.focus=13.4;
+    else if(t<107.3){const [rx,ry,sp]=globeRot(t);o.from=5;o.to=4;o.mix=seg(t,94.6,96.4);o.stag=.9;o.curl=2.6;o.MF=gridM(94.6).m;const s=E.io(seg(t,102.0,103.0));o.MT=M(5.35,lerp(0,-.4,s),0,1.0,rx,ry,0);o.size=lerp(4.7,3.1,E.io(seg(t,94.6,95.6)));o.hi=1-seg(t,94.6,95.4);o.alpha=1;o.dof=.25;o.focus=13.4;
       if(t>101.9){o.from=4;o.to=6;o.mix=seg(t,101.9,103.3);o.MF=o.MT;o.MT=M(0,0,0);o.curl=3.4;o.stag=.6;o.alpha=kf(t,[[102,1],[103.4,.5],[107.0,.4]]);o.dof=.6}
       G.mark=t>96.3&&t<102?new THREE.Vector3(...sph(CT,t)).applyMatrix4(M(5.35,0,0,1.0,rx,ry,0)).project(cam):null}
     else{o.from=0;o.to=1;o.mix=seg(t,108.5,109.5);o.stag=.6;o.curl=.35;o.grow=E.ioSine(seg(t,108.5,111.8));o.MF=M(5.05,-1.95,0);o.MT=leafM(108.5);o.accF=o.accT=1;o.size=2.7;o.alpha=kf(t,[[108.24,0],[108.27,1]]);o.dof=kf(t,[[108.5,2],[110.6,1.3,E.outCubic]])}

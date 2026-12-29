@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pé de Vela, bicicletaria em Volta Redonda</title>
+<meta name="claude:search" content="Site de uma bicicletaria fictícia. A bicicleta em 3D se desmonta conforme a rolagem, a pessoa escolhe o sintoma, vê a peça culpada, o serviço e o preço, troca a cor do quadro e chama no WhatsApp.">
+<meta name="description" content="Conserto, revisão e pintura de bicicletas em Volta Redonda. Escolha o sintoma, veja a peça culpada e quanto custa, e chame no WhatsApp.">
+<meta name="theme-color" content="#9CCBE8">
+<meta property="og:title" content="Bicicleta boa não faz barulho.">
+<meta property="og:description" content="Conserto, revisão e pintura de bicicletas em Volta Redonda. Descubra a peça culpada e quanto custa.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C4210F'/%3E%3Cg fill='none' stroke='%23F3E9D2' stroke-width='3'%3E%3Ccircle cx='13' cy='16' r='7'/%3E%3Cpath d='M13 16h14' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="pular" href="#sintomas">Ir para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio" data-loja="nome">Pé de Vela</a>
+  <nav aria-label="Principal">
+    <a href="#sintomas">Sintomas</a><a href="#revisao">Revisão</a><a href="#pintura">Pintura</a><a href="#visita">Onde fica</a>
+  </nav>
+  <a class="btn" data-zap>Chamar no WhatsApp</a>
+</header>
+
+<main>
+  <!-- A bancada: uma cena fixa que monta, desmonta e aponta a peça culpada -->
+  <section class="bancada" id="inicio">
+    <div class="cena">
+      <div class="abre">
+        <h1><span>Bicicleta boa</span> <span>não faz barulho.</span></h1>
+        <div class="abre-pe">
+          <p>Conserto, revisão e pintura de bicicletas em <span data-loja="cidade">Volta Redonda</span>. Diga o que a sua está fazendo e veja qual é a peça, o serviço e o preço.</p>
+          <div class="acoes"><a class="btn" href="#sintomas">Descobrir o defeito</a><a class="link" data-zap>Falar com a oficina</a></div>
+        </div>
+      </div>
+      <p class="volta" aria-hidden="true">E volta inteira.</p>
+      <div class="palco" id="palco" aria-hidden="true"></div>
+      <div class="diag" id="diag">
+        <h2>O que ela está fazendo?</h2>
+        <ol id="lista"></ol>
+      </div>
+    </div>
+    <span class="ancora" id="sintomas"></span>
+  </section>
+
+  <section class="revisao" id="revisao">
+    <video class="fundo" muted loop playsinline preload="none" poster="assets/video/corrente.webp" data-src="assets/video/corrente.mp4" aria-hidden="true"></video>
+    <div class="revisao-topo">
+      <h2>Corrente limpa roda calada.</h2>
+      <p>Revisão em dia custa menos do que a peça que ela evita trocar. Escolha até onde a gente vai.</p>
+    </div>
+    <div class="planos" id="planos"></div>
+  </section>
+
+  <section class="pintura" id="pintura">
+    <p class="cor-nome" id="corNome" aria-hidden="true">Urucum</p>
+    <div class="palco palco-cor" id="palcoCor" role="img" aria-label="Bicicleta montada na cor escolhida"></div>
+    <div class="pintura-pe">
+      <div><h2>Quadro velho, cor nova.</h2><p>Remoção, tratamento da ferrugem, tinta e verniz. Escolha uma cor e veja o site inteiro mudar com ela.</p></div>
+      <div class="cores" id="cores" role="radiogroup" aria-label="Cor do quadro"></div>
+      <a class="btn" id="zapCor" data-zap>Quero essa cor</a>
+    </div>
+  </section>
+
+  <section class="passos">
+    <h2>Do clec ao silêncio</h2>
+    <ol>
+      <li><img src="assets/pecas/t_allen.webp" alt="" loading="lazy" width="363" height="138"><h3>Manda um vídeo</h3><p>Grave o barulho ou a peça e mande no WhatsApp. Muita coisa já sai com preço dali.</p></li>
+      <li><img src="assets/pecas/t_rolamento.webp" alt="" loading="lazy" width="131" height="132"><h3>A gente abre e olha</h3><p>Com a bike na bancada, você recebe o orçamento fechado, com foto do que precisa trocar.</p></li>
+      <li><img src="assets/pecas/t_chave.webp" alt="" loading="lazy" width="678" height="150"><h3>Só mexe com seu ok</h3><p>Nada é trocado sem você autorizar. Não quis fazer agora, a gente explica até quando dá para rodar.</p></li>
+      <li><img src="assets/pecas/t_parafuso.webp" alt="" loading="lazy" width="177" height="67"><h3>A peça velha volta com você</h3><p>Tudo o que saiu da bike vai num saquinho. Você vê o que estava gasto e leva para casa.</p></li>
+    </ol>
+  </section>
+
+  <section class="duvidas">
+    <h2>Antes de trazer</h2>
+    <div>
+      <details><summary>Precisa marcar hora?</summary><p>Para conserto e revisão, não: é só chegar. O ajuste de posição leva mais tempo e é com hora marcada.</p></details>
+      <details><summary>Vocês mexem em bike elétrica?</summary><p>Na parte mecânica, sim: freio, roda, corrente, câmbio. Motor e bateria ficam com a assistência do fabricante.</p></details>
+      <details><summary>Posso levar a peça que comprei?</summary><p>Pode. A gente confere se serve antes de abrir e cobra só a mão de obra.</p></details>
+      <details><summary>Minha bike é simples. Vale a pena?</summary><p>Se o quadro está inteiro, quase sempre vale. Quando não vale, a gente fala antes de cobrar qualquer coisa.</p></details>
+    </div>
+  </section>
+
+  <section class="visita" id="visita">
+    <video class="fundo" muted loop playsinline preload="none" poster="assets/video/roda.webp" data-src="assets/video/roda.mp4" aria-hidden="true"></video>
+    <div class="visita-txt">
+      <h2>Traz a bike. A gente escuta.</h2>
+      <a class="btn claro" data-zap>Chamar no WhatsApp</a>
+      <dl>
+        <div><dt>Endereço</dt><dd><span data-loja="endereco">Rua do Exemplo, 52, Volta Redonda, RJ</span><br><a data-mapa>Ver no mapa</a></dd></div>
+        <div><dt>Horário <span id="aberto"></span></dt><dd id="horas"></dd></div>
+        <div><dt>Telefone</dt><dd data-loja="telefone">(00) 00000-0000</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="estrada"><div class="palco palco-rola" id="palcoRola" aria-hidden="true"></div></div>
+  <p class="letreiro" id="letreiro" data-loja="nome">Pé de Vela</p>
+  <div class="rodape-pe"><p>Site de demonstração. Marca, endereço, preços e prazos são fictícios.</p><p><a data-insta>Instagram</a><a href="#inicio">Voltar ao topo</a></p></div>
+</footer>
+
+<a class="btn flutua" data-zap>WhatsApp</a>
+<script src="js/config.js"></script><script src="js/pecas.js"></script><script src="js/main.js"></script>
+</body>
+</html>
